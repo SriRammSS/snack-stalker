@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Dark mode — class-based toggle (add .dark to html) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* University Brand Colors — defaults are UMD; overridden at runtime by UniversityContext */
+@theme {
+  --color-uni-primary: #E21833;
+  --color-uni-primary-dark: #B5102A;
+  --color-uni-secondary: #FFD200;
+  --color-uni-secondary-dark: #E6BD00;
+  --color-uni-black: #1A1A1A;
+  --color-uni-white: #FFFFFF;
+  --color-umd-gray-50: #F9FAFB;
+  --color-umd-gray-100: #F3F4F6;
+  --color-umd-gray-200: #E5E7EB;
+  --color-umd-gray-300: #D1D5DB;
+  --color-umd-gray-500: #6B7280;
+  --color-umd-gray-700: #374151;
+  --color-umd-gray-900: #111827;
+}
+
+/* Base styles — light/dark */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-umd-gray-50);
+  color: var(--color-umd-gray-900);
+}
+/* Dark mode: layered slate palette for hierarchy — prevents dark-on-dark invisibility */
+html.dark body {
+  background-color: #0f172a;  /* slate-900 — base */
+  color: #f1f5f9;            /* slate-100 — primary text */
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Slide-in animation for VendingPanel ── */
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slide-in-right 0.25s ease-out;
+}
+
+/* ── Scale-in (modal pop) ── */
+@keyframes scale-in {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+/* ── Vend drop animation ── */
+@keyframes vend-drop {
+  0%   { transform: translateY(-80px); opacity: 1; }
+  60%  { transform: translateY(120px); opacity: 1; }
+  75%  { transform: translateY(100px); opacity: 1; }
+  85%  { transform: translateY(120px); opacity: 1; }
+  100% { transform: translateY(120px); opacity: 0.8; }
+}
+.animate-vend-drop {
+  animation: vend-drop 0.5s ease-in forwards;
+}
+
+/* ── Slow spin (coil dispensing) ── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 0.6s linear;
+}
+
+/* ── Fade out ── */
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.animate-fade-out {
+  animation: fade-out 0.5s ease-out forwards;
+}
+
+/* ── Universal / Super-Admin neutral brand ──
+   Dark slate used on login page + super_admin header/footer
+*/
+.bg-universal {
+  background-color: #1E293B; /* slate-800 */
+}
+.bg-universal-dark {
+  background-color: #0F172A; /* slate-900 */
+}
+.bg-universal-accent {
+  background-color: #334155; /* slate-700 */
+}
+
+/* ── Leaflet tooltip override ── */
+.building-tooltip {
+  background: white !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem 0.75rem !important;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1) !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+html.dark .building-tooltip {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+.building-tooltip::before {
+  border-top-color: #E5E7EB !important;
+}
+
+html.dark .building-tooltip::before {
+  border-top-color: #475569 !important;
+}
+
+/* ── Leaflet container fix ── */
+.leaflet-container {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  z-index: 0;
+}
