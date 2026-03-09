@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🍿 SnackStalker
+# SnackStalker
 
 ### Multi-University Campus Vending Machine Management Platform
 
@@ -81,29 +81,29 @@ SnackStalker models a production-grade campus vending machine network across **5
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         Browser (React 19)                       │
-│                                                                   │
-│  Redux Store (RTK Query)  ←→  React Router v7  ←→  Tailwind CSS  │
-│       │                                                           │
-│   Cache Tags: [Slots, Transactions, Sustainability]               │
+│ Browser (React 19) │
+│ │
+│ Redux Store (RTK Query) ←→ React Router v7 ←→ Tailwind CSS │
+│ │ │
+│ Cache Tags: [Slots, Transactions, Sustainability] │
 └────────────────────┬────────────────────────────────────────────┘
-                     │  /api/v1/* (Vite proxy → :3001)
-                     ▼
+ │ /api/v1/* (Vite proxy → :3001)
+ ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Express 5  (Node.js / ESM)                    │
-│                                                                   │
-│  /auth  /buildings  /machines  /vend  /inventory                 │
-│  /transactions  /universities  /sustainability                    │
-│                                                                   │
-│  Vend route: BEGIN → SELECT FOR UPDATE → DECREMENT → COMMIT      │
+│ Express 5 (Node.js / ESM) │
+│ │
+│ /auth /buildings /machines /vend /inventory │
+│ /transactions /universities /sustainability │
+│ │
+│ Vend route: BEGIN → SELECT FOR UPDATE → DECREMENT → COMMIT │
 └────────────────────┬────────────────────────────────────────────┘
-                     │  pg.Pool (no ORM)
-                     ▼
+ │ pg.Pool (no ORM)
+ ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                       PostgreSQL 15+                             │
-│                                                                   │
-│  8 tables · 4 analytics views · SERIAL + UUID PKs               │
-│  Row-level locking on vend transactions                          │
+│ PostgreSQL 15+ │
+│ │
+│ 8 tables · 4 analytics views · SERIAL + UUID PKs │
+│ Row-level locking on vend transactions │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -133,13 +133,13 @@ SnackStalker models a production-grade campus vending machine network across **5
 
 ```
 universities ──┬── users
-               │     └── (role: student | admin | super_admin)
-               └── buildings ──── vending_machines ──── vending_slots
-                                                              │
+ │ └── (role: student | admin | super_admin)
+ └── buildings ──── vending_machines ──── vending_slots
+ │
 snacks ────────────────────────────────────────────────── slots
-   └── carbon_kg_per_unit                                     │
-                                                         transactions
-                                                         restock_events
+ └── carbon_kg_per_unit │
+ transactions
+ restock_events
 ```
 
 | Table | Description |
@@ -240,21 +240,21 @@ Frontend available at `http://localhost:5173` · API at `http://localhost:3001`
 ```
 snack_stocker/
 ├── apps/
-│   ├── server/                     # Express 5 REST API
-│   │   └── src/
-│   │       ├── index.ts            # App entry — route registration, server start
-│   │       ├── db.ts               # pg.Pool singleton
-│   │       └── routes/             # auth, buildings, machines, vend, inventory,
-│   │                               # transactions, universities, sustainability
-│   └── web/                        # React 19 SPA
-│       └── src/
-│           ├── routes/             # Login, StudentDashboard, AdminDashboard,
-│           │                       # MapView, SustainabilityDashboard
-│           ├── components/         # CampusMap, VendingMachineModal, VendingGrid,
-│           │                       # PaymentQRDialog, VendAnimation, admin/*
-│           ├── context/            # UniversityContext (CSS theming), ThemeContext
-│           └── store/              # Redux store, RTK Query apiSlice, auth/vend slices
-└── database/                       # Ordered PostgreSQL migration files (001–007)
+│ ├── server/ # Express 5 REST API
+│ │ └── src/
+│ │ ├── index.ts # App entry — route registration, server start
+│ │ ├── db.ts # pg.Pool singleton
+│ │ └── routes/ # auth, buildings, machines, vend, inventory,
+│ │ # transactions, universities, sustainability
+│ └── web/ # React 19 SPA
+│ └── src/
+│ ├── routes/ # Login, StudentDashboard, AdminDashboard,
+│ │ # MapView, SustainabilityDashboard
+│ ├── components/ # CampusMap, VendingMachineModal, VendingGrid,
+│ │ # PaymentQRDialog, VendAnimation, admin/*
+│ ├── context/ # UniversityContext (CSS theming), ThemeContext
+│ └── store/ # Redux store, RTK Query apiSlice, auth/vend slices
+└── database/ # Ordered PostgreSQL migration files (001–007)
 ```
 
 ---
